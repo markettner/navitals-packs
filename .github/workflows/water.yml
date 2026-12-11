@@ -7,7 +7,7 @@
 # 1. check that brouter.de's lookups.dat has not grown where the paddle lookups append to it (the
 #    tiles are written with those lookups and must read through brouter.de's),
 # 2. filter every country's Geofabrik extract to its water (filter_water.sh), and export its lakes
-#    (export_lakes.sh, plan Phase 7s Stage 5),
+#    and landings, put-ins, slipways and beaches (export_lakes.sh, plan Phase 7s Stage 5),
 # 3. make lanes across the lakes and along the coast within 2 km of land (open_water_cells.py,
 #    from the lakes and osmdata.openstreetmap.de's land polygons), over one-degree cells split
 #    among eight runners: Norway and Finland alone take 47 minutes on one,
@@ -104,6 +104,7 @@ jobs:
           path: |
             ${{ matrix.country.id }}-water.osm.pbf
             ${{ matrix.country.id }}-lakes.geojsonseq.gz
+            ${{ matrix.country.id }}-landings.geojsonseq.gz
           retention-days: 3
 
   lanes:
