@@ -59,7 +59,7 @@ jobs:
           token: ${{ secrets.NAVITALS_TOOLS_TOKEN }}
           sparse-checkout: tools
           path: navitals
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq zsh osmium-tool
+      - run: for i in 1 2 3; do sudo apt-get update -qq && break; sleep 30; done; sudo apt-get install -y -qq -o Acquire::Retries=3 zsh osmium-tool
       - name: Filter ${{ matrix.country.id }}
         run: |
           curl -fsSL --retry 5 --retry-connrefused --retry-delay 30 -o extract.osm.pbf "${{ matrix.country.url }}"
@@ -98,7 +98,7 @@ jobs:
           path: navitals
       - name: Install osmium, pyosmium and tippecanoe
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq zsh osmium-tool build-essential libsqlite3-dev zlib1g-dev
+          for i in 1 2 3; do sudo apt-get update -qq && break; sleep 30; done; sudo apt-get install -y -qq -o Acquire::Retries=3 zsh osmium-tool build-essential libsqlite3-dev zlib1g-dev
           python3 -m venv navitals/tools/overlays/.work/venv
           navitals/tools/overlays/.work/venv/bin/pip install -q "osmium==4.3.*"
           git clone -q --depth 1 --branch 2.79.0 https://github.com/felt/tippecanoe.git /tmp/tippecanoe
@@ -184,9 +184,9 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.NAVITALS_MAPS_TOKEN }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq zsh
+          for i in 1 2 3; do sudo apt-get update -qq && break; sleep 30; done; sudo apt-get install -y -qq -o Acquire::Retries=3 zsh
           python3 -m venv navitals/tools/maps/.work/venv
-          curl -fsSL -o /tmp/pmtiles.tar.gz https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Linux_x86_64.tar.gz
+          curl -fsSL --retry 5 --retry-connrefused --retry-delay 30 -o /tmp/pmtiles.tar.gz https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Linux_x86_64.tar.gz
           echo "3ed7dbf4ec2e6dfe5e25b6f70d1ffc932729f93c86db353bf514dd71010a312f  /tmp/pmtiles.tar.gz" | sha256sum -c -
           sudo tar -xzf /tmp/pmtiles.tar.gz -C /usr/local/bin pmtiles
           export OVERLAY_VERSION=$(jq -r .overlay.version packs-repo/index.json)
