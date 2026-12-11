@@ -112,7 +112,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     strategy:
-      fail-fast: true
+      # one lost shard can be run again on its own ("Re-run failed jobs") while the rest stand
+      fail-fast: false
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
@@ -140,11 +141,12 @@ jobs:
           done
           unzip -q land.zip && rm land.zip
       - name: Lanes, shard ${{ matrix.shard }} of 8
+        # three cells at a time: an archipelago's cell takes up to 5 GB (Åland), the runner has 16
         run: |
           osmium merge -O -o water.osm.pbf water/*-water.osm.pbf
           venv/bin/python navitals/tools/brouter/water/open_water_cells.py water.osm.pbf water \
             land-polygons-split-4326/land_polygons.shp lanes-${{ matrix.shard }}.osm.pbf \
-            --work=cells --shard=${{ matrix.shard }}/8
+            --work=cells --shard=${{ matrix.shard }}/8 --workers=3
       - uses: actions/upload-artifact@v4
         with:
           name: lanes-${{ matrix.shard }}
