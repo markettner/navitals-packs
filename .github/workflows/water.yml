@@ -6,10 +6,14 @@
 #
 # 1. check that brouter.de's lookups.dat has not grown where the paddle lookups append to it (the
 #    tiles are written with those lookups and must read through brouter.de's),
-# 2. filter every country's Geofabrik extract to its water (filter_water.sh),
-# 3. build Europe's tiles (build_water_tiles.sh),
-# 4. replace them in place on navitals-water's `tiles` release, with tiles.json (publish_water.py),
-# 5. copy them to the Cloudflare R2 bucket `navitals-packs` under water/ (mirror_r2.py --set water).
+# 2. filter every country's Geofabrik extract to its water (filter_water.sh), and export its lakes
+#    (export_lakes.sh, plan Phase 7s Stage 5),
+# 3. make lanes across the lakes and along the coast within 2 km of land (open_water_cells.py,
+#    from the lakes and osmdata.openstreetmap.de's land polygons), over one-degree cells split
+#    among eight runners: Norway and Finland alone take 47 minutes on one,
+# 4. build Europe's tiles with them (build_water_tiles.sh),
+# 5. replace them in place on navitals-water's `tiles` release, with tiles.json (publish_water.py),
+# 6. copy them to the Cloudflare R2 bucket `navitals-packs` under water/ (mirror_r2.py --set water).
 # The 3rd keeps it off the 1st, when the monthly and quarterly runs take the runners.
 #
 # Scripts come from the private app repo with NAVITALS_TOOLS_TOKEN (see monthly.yml). The release
@@ -81,22 +85,77 @@ jobs:
           token: ${{ secrets.NAVITALS_TOOLS_TOKEN }}
           sparse-checkout: tools
           path: navitals
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool python3-shapely python3-pyproj
       - name: Filter ${{ matrix.country.id }}
         run: |
-          curl -fsSL --retry 5 --retry-connrefused --retry-delay 30 -o extract.osm.pbf "${{ matrix.country.url }}"
+          # France broke off after 79 minutes on 4 Dec (curl 18), which --retry doesn't retry: go on
+          # from where it stopped instead.
+          for try in 1 2 3 4 5 6; do
+            curl -fsSL --retry 5 --retry-connrefused --retry-delay 30 -C - -o extract.osm.pbf "${{ matrix.country.url }}" && break
+            [ $try = 6 ] && exit 1; sleep 30
+          done
           navitals/tools/brouter/water/filter_water.sh extract.osm.pbf "${{ matrix.country.id }}-water.osm.pbf"
+          navitals/tools/brouter/water/export_lakes.sh extract.osm.pbf "${{ matrix.country.id }}-lakes.geojsonseq.gz"
           rm extract.osm.pbf
-          ls -la "${{ matrix.country.id }}-water.osm.pbf"
+          ls -la "${{ matrix.country.id }}"-*
       - uses: actions/upload-artifact@v4
         with:
           name: water-${{ matrix.country.id }}
-          path: ${{ matrix.country.id }}-water.osm.pbf
+          path: |
+            ${{ matrix.country.id }}-water.osm.pbf
+            ${{ matrix.country.id }}-lakes.geojsonseq.gz
+          retention-days: 3
+
+  lanes:
+    # Lanes across open water (plan Phase 7s Stage 5), an eighth of the cells each.
+    needs: filter
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: markettner/Navitals
+          token: ${{ secrets.NAVITALS_TOOLS_TOKEN }}
+          sparse-checkout: tools
+          path: navitals
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool python3-venv
+      - name: Python for the lanes
+        run: python3 -m venv venv && venv/bin/pip install -q shapely==2.0.7 pyproj pyshp
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: water-*
+          path: water
+          merge-multiple: true
+      - name: Land polygons
+        # osmcoastline's, split into 1° pieces (about 900 MB unpacked)
+        run: |
+          for try in 1 2 3 4 5 6; do
+            curl -fsSL --retry 5 --retry-connrefused --retry-delay 30 -C - -o land.zip \
+              https://osmdata.openstreetmap.de/download/land-polygons-split-4326.zip && break
+            [ $try = 6 ] && exit 1; sleep 30
+          done
+          unzip -q land.zip && rm land.zip
+      - name: Lanes, shard ${{ matrix.shard }} of 8
+        run: |
+          osmium merge -O -o water.osm.pbf water/*-water.osm.pbf
+          venv/bin/python navitals/tools/brouter/water/open_water_cells.py water.osm.pbf water \
+            land-polygons-split-4326/land_polygons.shp lanes-${{ matrix.shard }}.osm.pbf \
+            --work=cells --shard=${{ matrix.shard }}/8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lanes-${{ matrix.shard }}
+          path: lanes-${{ matrix.shard }}.osm.pbf
+          if-no-files-found: ignore
           retention-days: 3
 
   build:
-    # Only when every country filtered: a missing one would take its water out of the tiles.
-    needs: filter
+    # Only when every country filtered and every shard made its lanes: a missing one would take
+    # its water out of the tiles.
+    needs: lanes
     runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
@@ -122,11 +181,17 @@ jobs:
           pattern: water-*
           path: water
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lanes-*
+          path: lanes
+          merge-multiple: true
       - name: Build the tiles
         env:
           WATER_JAVA_HEAP: 10g
         run: |
-          navitals/tools/brouter/water/build_water_tiles.sh tiles water/*-water.osm.pbf
+          osmium merge -O -o lanes.osm.pbf lanes/*.osm.pbf && rm -r lanes
+          OPEN_WATER=$PWD/lanes.osm.pbf navitals/tools/brouter/water/build_water_tiles.sh tiles water/*-water.osm.pbf
           tail -3 navitals/tools/brouter/.work/water/run/linker.log
           du -sh tiles
       - uses: actions/upload-artifact@v4
