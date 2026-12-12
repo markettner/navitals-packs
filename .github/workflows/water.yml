@@ -10,7 +10,7 @@
 #    and landings, put-ins, slipways and beaches (export_lakes.sh, plan Phase 7s Stage 5),
 # 3. make lanes across the lakes and along the coast within 2 km of land (open_water_cells.py,
 #    from the lakes and osmdata.openstreetmap.de's land polygons), over one-degree cells split
-#    among eight runners: Norway and Finland alone take 47 minutes on one,
+#    among four runners by what they cost,
 # 4. build Europe's tiles with them (build_water_tiles.sh),
 # 5. replace them in place on navitals-water's `tiles` release, with tiles.json (publish_water.py),
 # 6. copy them to the Cloudflare R2 bucket `navitals-packs` under water/ (mirror_r2.py --set water).
@@ -108,7 +108,9 @@ jobs:
           retention-days: 3
 
   lanes:
-    # Lanes across open water (plan Phase 7s Stage 5), an eighth of the cells each.
+    # Lanes across open water (plan Phase 7s Stage 5), a quarter of the cells each, dealt by what
+    # they cost. Four, not eight: each shard first reads all of Europe's lakes, water and coast
+    # (5-11 min), and since 2026-12-12 the slowest cell (Saimaa) takes about 20 min, not 100.
     needs: filter
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -116,7 +118,7 @@ jobs:
       # one lost shard can be run again on its own ("Re-run failed jobs") while the rest stand
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -126,7 +128,8 @@ jobs:
           path: navitals
       - run: for i in 1 2 3; do sudo apt-get update -qq && break; sleep 30; done; sudo apt-get install -y -qq -o Acquire::Retries=3 osmium-tool python3-venv
       - name: Python for the lanes
-        run: python3 -m venv venv && venv/bin/pip install -q shapely==2.0.7 pyproj pyshp
+        # shapely 2.2 (GEOS 3.14) buffers about twice as fast as 2.0.7 (GEOS 3.11)
+        run: python3 -m venv venv && venv/bin/pip install -q shapely==2.2.0 pyproj pyshp
       - uses: actions/download-artifact@v4
         with:
           pattern: water-*
@@ -141,13 +144,14 @@ jobs:
             [ $try = 6 ] && exit 1; sleep 30
           done
           unzip -q land.zip && rm land.zip
-      - name: Lanes, shard ${{ matrix.shard }} of 8
-        # three cells at a time: an archipelago's cell takes up to 5 GB (Åland), the runner has 16
+      - name: Lanes, shard ${{ matrix.shard }} of 4
+        # two cells at a time: a cell took up to 11.8 GB on 2026-12-12 (1_51; 20_60 10.1 GB), the
+        # runner has 16, and each shard starts with its dearest cells
         run: |
           osmium merge -O -o water.osm.pbf water/*-water.osm.pbf
           venv/bin/python navitals/tools/brouter/water/open_water_cells.py water.osm.pbf water \
             land-polygons-split-4326/land_polygons.shp lanes-${{ matrix.shard }}.osm.pbf \
-            --work=cells --shard=${{ matrix.shard }}/8 --workers=3
+            --work=cells --shard=${{ matrix.shard }}/4 --workers=2
       - uses: actions/upload-artifact@v4
         with:
           name: lanes-${{ matrix.shard }}
