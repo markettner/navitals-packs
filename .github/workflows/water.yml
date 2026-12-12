@@ -145,13 +145,14 @@ jobs:
           done
           unzip -q land.zip && rm land.zip
       - name: Lanes, shard ${{ matrix.shard }} of 4
-        # two cells at a time: a cell took up to 11.8 GB on 2026-12-12 (1_51; 20_60 10.1 GB), the
-        # runner has 16, and each shard starts with its dearest cells
+        # three cells at a time: since the outer lane is shrunk off the inner one, the heaviest
+        # cells measured take 2.3-4.6 GB (they took up to 12.2), the runner has 16, and each shard
+        # starts with its dearest cells
         run: |
           osmium merge -O -o water.osm.pbf water/*-water.osm.pbf
           venv/bin/python navitals/tools/brouter/water/open_water_cells.py water.osm.pbf water \
             land-polygons-split-4326/land_polygons.shp lanes-${{ matrix.shard }}.osm.pbf \
-            --work=cells --shard=${{ matrix.shard }}/4 --workers=2
+            --work=cells --shard=${{ matrix.shard }}/4 --workers=3
       - uses: actions/upload-artifact@v4
         with:
           name: lanes-${{ matrix.shard }}
