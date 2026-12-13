@@ -62,8 +62,12 @@ jobs:
       - run: for i in 1 2 3; do sudo apt-get update -qq && break; sleep 30; done; sudo apt-get install -y -qq -o Acquire::Retries=3 zsh osmium-tool
       - name: Filter ${{ matrix.country.id }}
         run: |
-          # from Geofabrik or download.openstreetmap.fr, whichever is faster (fetch_extract.sh)
+          # from Geofabrik, or download.openstreetmap.fr when Geofabrik fails or is too slow (fetch_extract.sh)
           navitals/tools/overlays/fetch_extract.sh extract.osm.pbf "${{ matrix.country.url }}" "${{ matrix.country.second }}"
+          if [ -e extract.osm.pbf.second ]; then
+            echo "::warning::${{ matrix.country.id }} came from download.openstreetmap.fr: routes across its borders may be cut"
+            rm extract.osm.pbf.second
+          fi
           zsh navitals/tools/overlays/filter_routes.sh extract.osm.pbf "${{ matrix.country.id }}-routes.osm.pbf"
           rm extract.osm.pbf
           ls -la "${{ matrix.country.id }}-routes.osm.pbf"

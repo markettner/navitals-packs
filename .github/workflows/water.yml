@@ -88,10 +88,14 @@ jobs:
       - run: for i in 1 2 3; do sudo apt-get update -qq && break; sleep 30; done; sudo apt-get install -y -qq -o Acquire::Retries=3 osmium-tool python3-shapely python3-pyproj
       - name: Filter ${{ matrix.country.id }}
         run: |
-          # from Geofabrik or download.openstreetmap.fr, whichever is faster, going on where a
-          # download stopped (fetch_extract.sh): France crept from Geofabrik for the whole 90
-          # minutes on 13 Dec, and broke off after 79 on 4 Dec
+          # from Geofabrik, or download.openstreetmap.fr when Geofabrik fails or is too slow, going
+          # on where a download stopped (fetch_extract.sh): France crept from Geofabrik for the whole
+          # 90 minutes twice on 13 Dec, and broke off after 79 on 4 Dec
           navitals/tools/overlays/fetch_extract.sh extract.osm.pbf "${{ matrix.country.url }}" "${{ matrix.country.second }}"
+          if [ -e extract.osm.pbf.second ]; then
+            echo "::warning::${{ matrix.country.id }} came from download.openstreetmap.fr: its extracts aren't reference-complete, so lakes across its borders may be missing"
+            rm extract.osm.pbf.second
+          fi
           navitals/tools/brouter/water/filter_water.sh extract.osm.pbf "${{ matrix.country.id }}-water.osm.pbf"
           navitals/tools/brouter/water/export_lakes.sh extract.osm.pbf "${{ matrix.country.id }}-lakes.geojsonseq.gz"
           rm extract.osm.pbf
