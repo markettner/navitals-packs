@@ -10,7 +10,7 @@
 #    and landings, put-ins, slipways and beaches (export_lakes.sh, plan Phase 7s Stage 5),
 # 3. make lanes across the lakes and along the coast within 2 km of land (open_water_cells.py,
 #    from the lakes and osmdata.openstreetmap.de's land polygons), over one-degree cells split
-#    among four runners by what they cost,
+#    among four runners by what they cost (the seconds of navitals' cell_costs.tsv where it has them),
 # 4. build Europe's tiles with them (build_water_tiles.sh),
 # 5. replace them in place on navitals-water's `tiles` release, with tiles.json (publish_water.py),
 # 6. copy them to the Cloudflare R2 bucket `navitals-packs` under water/ (mirror_r2.py --set water).
@@ -145,14 +145,14 @@ jobs:
           done
           unzip -q land.zip && rm land.zip
       - name: Lanes, shard ${{ matrix.shard }} of 4
-        # three cells at a time: since the outer lane is shrunk off the inner one, the heaviest
-        # cells measured take 2.3-4.6 GB (they took up to 12.2), the runner has 16, and each shard
-        # starts with its dearest cells
+        # four cells at a time, one per core: since the outer lane is shrunk off the inner one, no
+        # cell took over 3.9 GB on run 49037949732 (they took up to 12.2), the runner has 16, and
+        # each shard starts with its dearest cells
         run: |
           osmium merge -O -o water.osm.pbf water/*-water.osm.pbf
           venv/bin/python navitals/tools/brouter/water/open_water_cells.py water.osm.pbf water \
             land-polygons-split-4326/land_polygons.shp lanes-${{ matrix.shard }}.osm.pbf \
-            --work=cells --shard=${{ matrix.shard }}/4 --workers=3
+            --work=cells --shard=${{ matrix.shard }}/4 --workers=4
       - uses: actions/upload-artifact@v4
         with:
           name: lanes-${{ matrix.shard }}
