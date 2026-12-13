@@ -88,12 +88,10 @@ jobs:
       - run: for i in 1 2 3; do sudo apt-get update -qq && break; sleep 30; done; sudo apt-get install -y -qq -o Acquire::Retries=3 osmium-tool python3-shapely python3-pyproj
       - name: Filter ${{ matrix.country.id }}
         run: |
-          # France broke off after 79 minutes on 4 Dec (curl 18), which --retry doesn't retry: go on
-          # from where it stopped instead.
-          for try in 1 2 3 4 5 6; do
-            curl -fsSL --retry 5 --retry-connrefused --retry-delay 30 -C - -o extract.osm.pbf "${{ matrix.country.url }}" && break
-            [ $try = 6 ] && exit 1; sleep 30
-          done
+          # from Geofabrik or download.openstreetmap.fr, whichever is faster, going on where a
+          # download stopped (fetch_extract.sh): France crept from Geofabrik for the whole 90
+          # minutes on 13 Dec, and broke off after 79 on 4 Dec
+          navitals/tools/overlays/fetch_extract.sh extract.osm.pbf "${{ matrix.country.url }}" "${{ matrix.country.second }}"
           navitals/tools/brouter/water/filter_water.sh extract.osm.pbf "${{ matrix.country.id }}-water.osm.pbf"
           navitals/tools/brouter/water/export_lakes.sh extract.osm.pbf "${{ matrix.country.id }}-lakes.geojsonseq.gz"
           rm extract.osm.pbf
@@ -183,7 +181,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - run: for i in 1 2 3; do sudo apt-get update -qq && break; sleep 30; done; sudo apt-get install -y -qq -o Acquire::Retries=3 osmium-tool
+      - run: for i in 1 2 3; do sudo apt-get update -qq && break; sleep 30; done; sudo apt-get install -y -qq -o Acquire::Retries=3 osmium-tool python3-shapely
       - uses: actions/download-artifact@v4
         with:
           pattern: water-*
