@@ -16,13 +16,13 @@
       "searchSHA256": "c75631d2fed7cb990e6b6d300d9202308997ea667a5ced895c9fec98e4512c9f",
       "brouterBytes": 183023750,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/at.map.pmtiles",
-      "mapBytes": 198740853,
-      "mapSHA256": "932aa203856fd8409a6eda14951d2f820cb556a981a2abbe797656200215131c",
-      "mapBuiltAt": "2026-12-01T23:48:19Z",
+      "mapBytes": 220761686,
+      "mapSHA256": "8b5ba26d9020b921004e4e8ce50fe75c7432c7abd64f19ec6befde3b60e2f620",
+      "mapBuiltAt": "2027-01-01T14:38:10Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/at.overlay.pmtiles",
-      "overlayBytes": 27351623,
-      "overlaySHA256": "d5347c61769de42e34d2eef693e1117bf0c225e520d0f0e4cc3c0a35fec03af9",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 27326026,
+      "overlaySHA256": "eb5064cdceb8677ae8f93bd844ba1c9257c6c7a7df6b474334763b3871d5ddcd",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-baden-wuerttemberg",
@@ -40,13 +40,13 @@
       "searchSHA256": "33c04a846b6a8ef7c10a6a6f4d21571f897fda58f642a578c0f819260550756c",
       "brouterBytes": 91171259,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-baden-wuerttemberg.map.pmtiles",
-      "mapBytes": 128078625,
-      "mapSHA256": "d22472d97b797e3255ffe2900f9ba5c6a08835853d88a0f489538153e0208f6e",
-      "mapBuiltAt": "2026-12-01T23:48:22Z",
+      "mapBytes": 138707447,
+      "mapSHA256": "a5f98f7a1e8ddbb7586ac27d0f7eefa435634f3b5b1ce0e25b033529d1d3458f",
+      "mapBuiltAt": "2027-01-01T14:38:24Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-baden-wuerttemberg.overlay.pmtiles",
-      "overlayBytes": 12717484,
-      "overlaySHA256": "2c6356e4f4fe9ad7c2c69f8a258720f147c2a1de130a856b3f5e9241b0c560dd",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 12709621,
+      "overlaySHA256": "63ecf8c5f777382fb11ba64d257214b25bd33c91b7f4ddd98ae2f2d49fccb375",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-bayern",
@@ -64,13 +64,13 @@
       "searchSHA256": "0f2030689f195e707e090b4b2650504bbaad507db646658b96a77c2b8cfeb7aa",
       "brouterBytes": 160126580,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-bayern.map.pmtiles",
-      "mapBytes": 191108476,
-      "mapSHA256": "48433b14d3b89d64610af04295fdd3575906c0418ecc20c59deae6c1a2b65eae",
-      "mapBuiltAt": "2026-12-01T23:48:25Z",
+      "mapBytes": 205739795,
+      "mapSHA256": "736fa4fa84fc4f7cc5f681e0a465658b608591247b40e1dbf97d96798d2a965c",
+      "mapBuiltAt": "2027-01-01T14:38:33Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-bayern.overlay.pmtiles",
-      "overlayBytes": 23450137,
-      "overlaySHA256": "e5447de9966ca398c32f4ee330089501f66dfd73f8dc50190c707f38243c1be0",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 23414856,
+      "overlaySHA256": "2e0dc78f9e29dbde07bce1856a9c2b039935bd7964cc400b4f13a1b2ffb1c68f",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-brandenburg",
@@ -88,13 +88,13 @@
       "searchSHA256": "c11c417bfe1d9d9a00890e6edab2c592391da40cbd6621867b5cbe8a98052e7f",
       "brouterBytes": 42943443,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-brandenburg.map.pmtiles",
-      "mapBytes": 60279337,
-      "mapSHA256": "16a9a86a49939eb5ce0c7f164c04ccf049be70b049d6dc519e309d64049ea379",
-      "mapBuiltAt": "2026-12-01T23:48:26Z",
+      "mapBytes": 66049968,
+      "mapSHA256": "8db670fdaaa9596f82b346c11b9d7f3abfc9620c35f1e565c465b0db52439da8",
+      "mapBuiltAt": "2027-01-01T14:38:37Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-brandenburg.overlay.pmtiles",
-      "overlayBytes": 4158542,
-      "overlaySHA256": "cd881edf5673baf1b674141dd4d8b73c2189e40a5622558364b3c8b6119e5291",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 4150891,
+      "overlaySHA256": "efbee1bc00b885889e61f361beae4ce61aed67cb29f420846876a5a8d24ddf9b",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-hessen",
@@ -112,13 +112,13 @@
       "searchSHA256": "3a1160f020320effc13c73ea84781256e14a719caf6bce99bbcad4cbc5a4edb6",
       "brouterBytes": 65768471,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-hessen.map.pmtiles",
-      "mapBytes": 67209838,
-      "mapSHA256": "b9e927333d6acd8c6a61151ccab36300ba4f52a712572e85267324d9a76f9284",
-      "mapBuiltAt": "2026-12-01T23:48:27Z",
+      "mapBytes": 71986048,
+      "mapSHA256": "76cd2faa83e682fe9cf82ee1fb789bdb2c54df00d9ca9ccfee36b6d4decf910c",
+      "mapBuiltAt": "2027-01-01T14:38:41Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-hessen.overlay.pmtiles",
-      "overlayBytes": 11248826,
-      "overlaySHA256": "8e2868cc74c1fefdbe62df55ac73835237076d36f370745d91d93a6f0f78e7b4",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 11254371,
+      "overlaySHA256": "175594c4b9d273c27a605d1711de628d0cb4824bc45859dc6fafade05c2b4f91",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-niedersachsen",
@@ -136,13 +136,13 @@
       "searchSHA256": "078c7121401f037830183237ccc193eba333f62cb1a9d5ba70279833e27b7248",
       "brouterBytes": 110487362,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-niedersachsen.map.pmtiles",
-      "mapBytes": 116876268,
-      "mapSHA256": "5b01e8e9e779dd520044151fc323f9e6006f523bff76653bbdd6a7a2e81c0b02",
-      "mapBuiltAt": "2026-12-01T23:48:29Z",
+      "mapBytes": 129240718,
+      "mapSHA256": "1b8212b255767531cd8a3ecddf524d2344501dfa9d83ebaee09f7ca9e38858aa",
+      "mapBuiltAt": "2027-01-01T14:38:51Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-niedersachsen.overlay.pmtiles",
-      "overlayBytes": 15869848,
-      "overlaySHA256": "91f17bbd3975ec00d3b4077343c141759fc08ae800a25c7ebc0f6ddb40971863",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 15873550,
+      "overlaySHA256": "2b2f95f0b69b99d6cc2b8dcd98aad1145534394982e4e17b0d837faf478ce40d",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-mecklenburg-vorpommern",
@@ -160,13 +160,13 @@
       "searchSHA256": "972d932aa8aa8707dfea35039c8f449d8f4aa51fa5a18af95944968ea0b2afd8",
       "brouterBytes": 15327620,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-mecklenburg-vorpommern.map.pmtiles",
-      "mapBytes": 41056348,
-      "mapSHA256": "3887c561dd2d6099950d1d5706fc47aba92a32169afcb142fa92c4717fe9051f",
-      "mapBuiltAt": "2026-12-01T23:48:28Z",
+      "mapBytes": 45671638,
+      "mapSHA256": "fbd5a2154dc5c9ee06b1fdededa47010d5a51f74a5b4df8c2533dc77d0304840",
+      "mapBuiltAt": "2027-01-01T14:38:43Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-mecklenburg-vorpommern.overlay.pmtiles",
-      "overlayBytes": 2738319,
-      "overlaySHA256": "7807a79daee7e1bca22cda43b19d87fcbb01881a8ebed60fbee65bd3ea730138",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 2737245,
+      "overlaySHA256": "06f536710f792dd318239ae8602da6a5f60b28c7eea9f036515aa1ed36aa1996",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-nordrhein-westfalen",
@@ -184,13 +184,13 @@
       "searchSHA256": "018efe2f260e03bb0828d5342a604c01de74338772a80e4500bc1e6fd56fca33",
       "brouterBytes": 101969523,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-nordrhein-westfalen.map.pmtiles",
-      "mapBytes": 137981819,
-      "mapSHA256": "6081303006bb3587adfa625133cb3cc010919a1f471a7852746dc0d1b6a23204",
-      "mapBuiltAt": "2026-12-01T23:48:31Z",
+      "mapBytes": 149968554,
+      "mapSHA256": "e957996357ea1541ff347e67ed9032586069bfe4c56907ca49ae8572b1953b5a",
+      "mapBuiltAt": "2027-01-01T14:39:01Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-nordrhein-westfalen.overlay.pmtiles",
-      "overlayBytes": 16492525,
-      "overlaySHA256": "7f8d3d07ee81c4da7bbf5909554d137a9bc5f05c73712f7bed7efc6a3890a51d",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 16496482,
+      "overlaySHA256": "fcbeb010c60c17713836df2516b693a93160fa795769cdbb66b8a12a38a3dc86",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-rheinland-pfalz",
@@ -208,13 +208,13 @@
       "searchSHA256": "82c3ab7f06b72181b68e8b76c0d7fb651ea19d85095a710b6368439ffa3134b4",
       "brouterBytes": 61370037,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-rheinland-pfalz.map.pmtiles",
-      "mapBytes": 60767244,
-      "mapSHA256": "c27b53d4013827ad6685f252dc55875f1dfe7bc87f7c2365f8f5257e5fabe226",
-      "mapBuiltAt": "2026-12-01T23:48:32Z",
+      "mapBytes": 64671164,
+      "mapSHA256": "c7920811598dc11725fb912a22bf5aeb9104858f39b4738560c60e5291c20a55",
+      "mapBuiltAt": "2027-01-01T14:39:07Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-rheinland-pfalz.overlay.pmtiles",
-      "overlayBytes": 9602518,
-      "overlaySHA256": "046417028746b42b4179b469569d52d4dc413f66f18762cfad4ce86b859165d8",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 9554323,
+      "overlaySHA256": "451242d0a69c405ca6b5d867c714ae6d63ce88450c54f34e7cd66efe31e4ffb8",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-saarland",
@@ -232,13 +232,13 @@
       "searchSHA256": "d4d13f298a5ec9d194169cb089d2b6bb1736a59135492bc4f9c84267a95ef61b",
       "brouterBytes": 7580504,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-saarland.map.pmtiles",
-      "mapBytes": 9327143,
-      "mapSHA256": "26f9fa6792400357e07c27ac6e8b174fe351f05231700a8b74ae586069609004",
-      "mapBuiltAt": "2026-12-01T23:48:32Z",
+      "mapBytes": 9895582,
+      "mapSHA256": "16959c6230ca1c5289d858f86d362d771e1d9969f930681b7aa7db0ea3c2c06e",
+      "mapBuiltAt": "2027-01-01T14:39:09Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-saarland.overlay.pmtiles",
-      "overlayBytes": 1727105,
-      "overlaySHA256": "1c466b35092f21b6ed0f8d761df44523f8b0eaf6c8b4ec8cc9440bdc94e40d7d",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 1722190,
+      "overlaySHA256": "9ffcb153e789ff0e032333f0788892979135a100804c4c59a3f838475c50db83",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-sachsen",
@@ -256,13 +256,13 @@
       "searchSHA256": "01d9a069cfd6669380c0e9b95fca8bc3027f4a419847fdada38f51b6647d4f4e",
       "brouterBytes": 41190528,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-sachsen.map.pmtiles",
-      "mapBytes": 56033253,
-      "mapSHA256": "5d161dc30b3da15573efe492df5d30f6def3c4430a22790ebe9a3e03196b6adc",
-      "mapBuiltAt": "2026-12-01T23:48:33Z",
+      "mapBytes": 61767689,
+      "mapSHA256": "cf01dbaca6375861450cb777d229125791a25c56dba30ff52d8a8cca35370a7e",
+      "mapBuiltAt": "2027-01-01T14:39:13Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-sachsen.overlay.pmtiles",
-      "overlayBytes": 6000826,
-      "overlaySHA256": "ee990e62a4254a829b899e9b31c57c11ca585884d6f5634a8a674a857de3a5da",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 5989365,
+      "overlaySHA256": "f47f1782c62225af8b08cb117f869f3034256a7fd800e935479de15ebe1c1ae0",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-sachsen-anhalt",
@@ -280,13 +280,13 @@
       "searchSHA256": "cf3c4ab1bf74b7d5b98ffdec7f02e7f81012bb340a73c2131e09c4c49380799f",
       "brouterBytes": 34246425,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-sachsen-anhalt.map.pmtiles",
-      "mapBytes": 40602888,
-      "mapSHA256": "865138a88fd6850aa03825372414dbac7710fa44ba52cee96c49725949d2e010",
-      "mapBuiltAt": "2026-12-01T23:48:33Z",
+      "mapBytes": 45470110,
+      "mapSHA256": "b5c3e7e858b29ad50cc69fe40382befb592a592bda4c47b42902477a224d9a12",
+      "mapBuiltAt": "2027-01-01T14:39:17Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-sachsen-anhalt.overlay.pmtiles",
-      "overlayBytes": 4121870,
-      "overlaySHA256": "7110d0173f5ae145d10669bd64c6b9ffc4fae76906d701cefd9fc7fa257cc64e",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 4121560,
+      "overlaySHA256": "0835cbe45ac0c7c178c486b646b120abc802c2d04efafd33f2f70cc229a211e9",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-schleswig-holstein",
@@ -304,13 +304,13 @@
       "searchSHA256": "e343d159c76cc39580fe4f09e173e89344cf44e056c36ba3d0901b3b1e52905f",
       "brouterBytes": 25916487,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-schleswig-holstein.map.pmtiles",
-      "mapBytes": 45504307,
-      "mapSHA256": "0e546cd689d933503df90859df4847f1f393c0f1ad79fc47386c0385e0bdd1e5",
-      "mapBuiltAt": "2026-12-01T23:48:34Z",
+      "mapBytes": 50902407,
+      "mapSHA256": "6c69003f53d322228724ceddc47d0c429f6663b3a9f8e7844bf35b3152e7684d",
+      "mapBuiltAt": "2027-01-01T14:39:20Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-schleswig-holstein.overlay.pmtiles",
-      "overlayBytes": 3445559,
-      "overlaySHA256": "f4665a4002b7496e3f8f7f3bdfa832f467a6809af33818c75d604075336d0dfd",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 3444411,
+      "overlaySHA256": "d95c3fce5867a335a84a56493980b1a50e1b178f3cb7515d5e9cfd4f7ff24479",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "ch",
@@ -328,13 +328,13 @@
       "searchSHA256": "98e09c72aaf5ab1280f18d9af88ce14bcac6bd7ec685ea3d40bb7b9549d6c0fb",
       "brouterBytes": 109771826,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/ch.map.pmtiles",
-      "mapBytes": 114009801,
-      "mapSHA256": "58f1887a69e782bf48ea84acdc348a9b8b1c31b6961dd31335366942191c4a54",
-      "mapBuiltAt": "2026-12-01T23:48:20Z",
+      "mapBytes": 124756826,
+      "mapSHA256": "80593776aad1a5ac85a465681ca79539e2a80cf5d84fdb70efb7f402d9db5b29",
+      "mapBuiltAt": "2027-01-01T14:38:17Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/ch.overlay.pmtiles",
-      "overlayBytes": 15077660,
-      "overlaySHA256": "d0c84fe56b344bf4087b58e0780fb75689299ec1c88d08a13252bb988d894345",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 15060398,
+      "overlaySHA256": "d60b36a14e1493011cba09ee7a49dd0220a7a9f03b3d577a598bb8860a602b4b",
+      "overlayVersion": "2026-11-22"
     },
     {
       "id": "de-thueringen",
@@ -352,13 +352,13 @@
       "searchSHA256": "21d2b842b10be4fae69efb63edf9b26d00521fcc671ea91f0c5589004b55ae30",
       "brouterBytes": 36173263,
       "mapURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-thueringen.map.pmtiles",
-      "mapBytes": 39791962,
-      "mapSHA256": "70826843a29a0001ae2b19fc65715677db8a6fc7b9c3c376f2ccc413d9b6e493",
-      "mapBuiltAt": "2026-12-01T23:48:34Z",
+      "mapBytes": 43176944,
+      "mapSHA256": "4c73b5795a391cf986a10c0cbdbf01fc35f0ae08ec7b3ba816b35e036c481389",
+      "mapBuiltAt": "2027-01-01T14:39:22Z",
       "overlayURL": "https://github.com/markettner/navitals-maps/releases/download/maps/de-thueringen.overlay.pmtiles",
-      "overlayBytes": 5770637,
-      "overlaySHA256": "df0c6c114d613a87db626c4a58f215443915208c9c4a8b2c63892a4d5d62753e",
-      "overlayVersion": "2027-01-01"
+      "overlayBytes": 5749993,
+      "overlaySHA256": "6bbed554d61e1ab1fca8592178163170ecadf35c50382b08b0e37292e483ed19",
+      "overlayVersion": "2026-11-22"
     }
   ],
   "overlay": {
